@@ -1,0 +1,16 @@
+Scenario 1:
+You are working as a DevOps Engineer for a Node.js application. The application source code contains package.json and application files. You need to create a Docker image and run the application as a container.
+
+Requirements:
+1. Create a Dockerfile using an appropriate Node.js base image.
+2. Copy application source code into the Docker image.
+3. Install all required dependencies during image creation.
+4. Expose the application port 3000.
+5. Define the startup command in the Dockerfile.
+6. Build the Docker image with version tagging.
+7. Run a container using the created image.
+8. Map host port 3000 to container port 3000.
+9. Check running containers and verify application availability.
+10. Execute a shell inside the running container and check application files.
+11. Restart the container and verify logs.
+12. Remove unused containers and images after completion.

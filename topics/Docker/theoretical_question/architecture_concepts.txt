@@ -1,0 +1,8 @@
+1. Why are Docker containers considered more lightweight than virtual machines?
+Answer: Containers share the host OS kernel instead of bundling a full guest OS, so they start faster and use far less disk and memory than a VM.
+
+2. What problem does a multi-stage Dockerfile build solve?
+Answer: It lets you compile or build an application in one stage with all the build tools, then copy only the final artifacts into a slim runtime image — keeping the final image small and free of build dependencies.
+
+3. Why does Docker layer caching matter for build speed?
+Answer: Each Dockerfile instruction creates a cached layer; if a layer's inputs haven't changed, Docker reuses it instead of rebuilding, which is why ordering instructions from least-to-most frequently changed speeds up builds significantly.

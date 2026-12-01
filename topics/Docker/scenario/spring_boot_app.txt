@@ -1,0 +1,14 @@
+Scenario 1:
+You are a DevOps Engineer working on a Java Spring Boot application. Developers provide you with the application JAR file, and you need to containerize this application using Docker.
+
+Requirements:
+1. Create a Dockerfile using the Java 17 base image.
+2. Copy the application JAR file inside the container.
+3. Configure the container to run the Spring Boot application on port 8080.
+4. Build a Docker image with a proper image name and tag.
+5. Create a container from the image.
+6. Run the container in detached mode.
+7. Map the container port 8080 to the host port 8080.
+8. Verify whether the application container is running.
+9. Check container logs if the application fails to start.
+10. Stop and remove the container after testing.

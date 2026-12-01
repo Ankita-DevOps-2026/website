@@ -1,0 +1,15 @@
+Docker - Introduction Notes
+===========================
+
+Docker is an open-source containerization platform used to build, package, ship, and run applications consistently across different environments. It solves the common problem of "It works on my machine but not on the server."
+
+A container is a lightweight, isolated environment that contains an application along with all its dependencies, libraries, and configuration files.
+
+{{ images/abc.png width=400 }}
+
+Unlike Virtual Machines (VMs), Docker containers share the host operating system kernel, making them much faster, smaller, and more efficient.
+
+Docker was first released in 2013 by Docker Inc. and has become one of the most widely used tools in DevOps and Cloud Computing.
+
+Side-by-side example:
+{{ images/abc.png width=250 }} {{ images/asa.gif width=250 }}

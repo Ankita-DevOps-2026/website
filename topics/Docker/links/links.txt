@@ -1,0 +1,2 @@
+docker_doc = https://docs.docker.com/
+video_link = https://youtu.be/LklQDk59-Dw?si=AA4ra5oF0gBJM1b0

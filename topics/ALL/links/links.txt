@@ -1,0 +1,2 @@
+official_doc = https://example.com/
+video_link = https://youtube.com/

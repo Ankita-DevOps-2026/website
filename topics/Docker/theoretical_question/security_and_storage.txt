@@ -1,0 +1,5 @@
+1. Why is it a bad practice to run processes as root inside a container?
+Answer: If an attacker breaks out of a root-owned container, they inherit root-level access on the host too. Running as a non-root user limits the blast radius of a container compromise.
+
+2. What's the difference between a Docker volume and a bind mount?
+Answer: A volume is managed by Docker and stored in Docker's own storage area, portable and easy to back up. A bind mount maps a specific host path directly into the container, tying the container to that host's filesystem layout.

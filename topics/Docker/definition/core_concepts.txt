@@ -1,0 +1,8 @@
+1. Image
+Answer: A read-only template with instructions for creating a Docker container. Built in layers from a Dockerfile.
+
+2. Container
+Answer: A running (or stopped) instance of an image. Isolated from the host and other containers, but shares the host OS kernel.
+
+3. Dockerfile
+Answer: A text file containing step-by-step instructions Docker uses to build an image automatically.

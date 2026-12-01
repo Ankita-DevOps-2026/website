@@ -1,0 +1,23 @@
+Docker Commands Cheatsheet
+===========================
+
+A quick reference for commands you'll use constantly while working with Docker.
+
+Images:
+  docker build -t <name>:<tag> .
+  docker images
+  docker rmi <image>
+
+Containers:
+  docker run -d -p 8080:80 <image>
+  docker ps -a
+  docker stop <container>
+  docker rm <container>
+
+Debugging:
+  docker logs -f <container>
+  docker exec -it <container> /bin/bash
+
+Cleanup:
+  docker system prune
+  docker volume prune

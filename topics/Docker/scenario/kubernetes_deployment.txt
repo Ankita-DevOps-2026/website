@@ -1,0 +1,17 @@
+Scenario 1:
+Create a Deployment using the RollingUpdate strategy.
+
+Requirements:
+- Name: web-deployment
+- Namespace: frontend
+- Replicas: 5
+- Image: nginx:1.27
+- Container Port: 80
+
+Strategy:
+- type: RollingUpdate
+- maxUnavailable: 1
+- maxSurge: 2
+- minReadySeconds: 15
+
+Create a ClusterIP Service for the Deployment.

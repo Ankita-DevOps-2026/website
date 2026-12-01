@@ -1,0 +1,14 @@
+1. You have written a Dockerfile and want to build an image named myapp with tag v1. How would you build it?
+Answer: docker build -t myapp:v1 .
+
+2. You want to see all containers running on your machine, including stopped ones. How would you list them?
+Answer: docker ps -a
+
+3. You want to run an nginx container in detached mode and map port 8080 on the host to port 80 in the container. How would you do it?
+Answer: docker run -d -p 8080:80 nginx
+
+4. You want to open an interactive shell inside a running container named webapp. How would you do it?
+Answer: docker exec -it webapp /bin/bash
+
+5. You want to remove all stopped containers, unused networks, and dangling images at once. How would you do it?
+Answer: docker system prune

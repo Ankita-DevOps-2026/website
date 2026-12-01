@@ -1,0 +1,8 @@
+1. You want to view the last 50 lines of logs for a container named myapp and keep following new logs. How would you do it?
+Answer: docker logs -f --tail 50 myapp
+
+2. You want to copy a file from your local machine into a running container named webapp. How would you do it?
+Answer: docker cp ./file.txt webapp:/app/file.txt
+
+3. You want to tag an existing image myapp:v1 as myapp:latest before pushing it. How would you do it?
+Answer: docker tag myapp:v1 myapp:latest
