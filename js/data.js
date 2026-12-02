@@ -10,9 +10,9 @@ const topicsData = [
     "slug": "all",
     "notes": [
       {
-        "slug": "all",
-        "title": "All",
-        "html": "ALL Introduction\n===============\n\nWrite your ALL notes here.\n\n<span class=\"missing-image\">[missing image: example.png]</span>\n\nTip: control image size by adding attributes inside the tag —\n<span class=\"missing-image\">[missing image: example.png]</span>\n<span class=\"missing-image\">[missing image: example.png]</span>  (size: small | medium | large | full)\n\nTip: this topic doesn&#x27;t have to live in one file. Add more .txt files\nto this notes/ folder (e.g. commands.txt, best-practices.txt) and each\none shows up as its own box on the Notes page, named after the file."
+        "slug": "1.topics",
+        "title": "1.Topics",
+        "html": "DevOps Tool Track \n==================\n\n=======================================================================================================================\n# TOPICS           STARTED           PROCESS        NOTES       QUESTIONS       PRACTICE       COMPLETED     CONFIDENCE\n=======================================================================================================================\nLINUX              \nGIT                \nSHELL SCRIPT       \nDATABASE           \nGITHUB ACTION      \nAWS                \nJENKINS\nTERRAFORM\nSONARQUBE\nNEXUS\nDevSecOps\nDOCKER\nK8S\nPROMETHEUS\nELK\nREDIS\nNGINX\nPAGERDUTY\nARGOCD\nHELM\n\n===============\n# AWS SERVICES\n===============\n==============================================================================================================================\n# SERVICE       STARTED         PROCESS        NOTES       QUESTIONS       PRACTICE       COMPLETED     CONFIDENCE     AZURE\n==============================================================================================================================\nEC2\nASG\nALB\nS3\nEBS\nEFS\nROUTE53\nLAMBDA\nIAM\nAMI\n\n============\n# KUBERNETES\n=============\n==================================================================================================================\n# RESOURCE        STARTED       PROCESS        NOTES       QUESTIONS       PRACTICE       COMPLETED     CONFIDENCE\n=================================================================================================================="
       }
     ],
     "questionSets": [
@@ -41,8 +41,8 @@ const topicsData = [
     ],
     "definitionSets": [
       {
-        "slug": "definition",
-        "title": "Definition",
+        "slug": "topics",
+        "title": "Topics",
         "items": [
           {
             "term": "Sample Term",

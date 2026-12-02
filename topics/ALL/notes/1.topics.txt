@@ -1,0 +1,50 @@
+DevOps Tool Track 
+==================
+
+=======================================================================================================================
+# TOPICS           STARTED           PROCESS        NOTES       QUESTIONS       PRACTICE       COMPLETED     CONFIDENCE
+=======================================================================================================================
+LINUX              
+GIT                
+SHELL SCRIPT       
+DATABASE           
+GITHUB ACTION      
+AWS                
+JENKINS
+TERRAFORM
+SONARQUBE
+NEXUS
+DevSecOps
+DOCKER
+K8S
+PROMETHEUS
+ELK
+REDIS
+NGINX
+PAGERDUTY
+ARGOCD
+HELM
+
+===============
+# AWS SERVICES
+===============
+==============================================================================================================================
+# SERVICE       STARTED         PROCESS        NOTES       QUESTIONS       PRACTICE       COMPLETED     CONFIDENCE     AZURE
+==============================================================================================================================
+EC2
+ASG
+ALB
+S3
+EBS
+EFS
+ROUTE53
+LAMBDA
+IAM
+AMI
+
+============
+# KUBERNETES
+=============
+==================================================================================================================
+# RESOURCE        STARTED       PROCESS        NOTES       QUESTIONS       PRACTICE       COMPLETED     CONFIDENCE
+==================================================================================================================
