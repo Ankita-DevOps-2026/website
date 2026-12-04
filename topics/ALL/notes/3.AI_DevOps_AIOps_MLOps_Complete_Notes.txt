@@ -1,0 +1,516 @@
+AI + DevOps / AIOps / MLOps — Complete Notes
+==============================================
+
+1. सबसे पहले पूरा picture
+=======================
+AI / ML in Enterprise → AIOps + MLOps
+AIOps → AI for IT Operations
+MLOps → ML Model Lifecycle
+Both use DevOps Platform → AWS / Azure / GCP / Kubernetes / Terraform / CI/CD / Git / Monitoring / Security
+
+2. AIOps क्या है?
+=================
+AIOps = AI + IT Operations
+
+मतलब existing DevOps/SRE operations के data को AI/ML से analyze करके operations को smarter बनाना।
+
+Typical data:
+Applications → Logs / Metrics / Traces / Events / Alerts / Tickets / Deployment data
+
+फिर AI/ML का use:
+Logs + Metrics + Events → AIOps → Anomaly Detection / Alert Correlation / Incident RCA / Prediction → Recommendation → Human Approval → Remediation
+
+AIOps के common use cases:
+- Anomaly detection
+- Alert correlation
+- Noise reduction
+- Log analysis
+- Incident summarization
+- Root-cause analysis
+- Capacity prediction
+- Failure prediction
+- Performance analysis
+- Automated remediation
+- Incident/ticket classification
+
+3. AIOps में कौन-कौन से tools?
+============================
+यहाँ कोई एक mandatory tool stack नहीं है। Enterprise में existing monitoring + AI/ML + automation stack combine होता है।
+
+Observability layer:
+Metrics → Prometheus, Grafana
+Logs → ELK, OpenSearch, Splunk
+Traces → OpenTelemetry, Jaeger
+Cloud monitoring → CloudWatch, Azure Monitor, Google Cloud Monitoring
+Alerting → Alertmanager, PagerDuty
+APM → Datadog, Dynatrace, New Relic
+
+AI/ML layer:
+LLM → OpenAI, Claude, Gemini, Azure OpenAI
+Local LLM → Ollama
+ML → scikit-learn, XGBoost, PyTorch, TensorFlow
+Agent framework → LangGraph, LangChain
+LLM/AI observability → MLflow, OpenTelemetry-based tooling
+
+Automation layer:
+Python / Ansible / Terraform / Kubernetes API / Jenkins / GitHub Actions / Argo CD
+
+4. DevOps + AIOps practical example
+======================================
+Suppose Kubernetes में एक application अचानक slow हो गया।
+
+Normal SRE troubleshooting:
+Alert → Check Grafana → Check CPU/Memory → Check Pod → kubectl logs → kubectl describe → Check events → Check DB → Check deployment → Find RCA
+
+AIOps approach:
+Alert → AI Agent → Collect Prometheus metrics + Pod status + Logs + Kubernetes events + Recent deployments → LLM / ML analysis → Probable RCA → Recommended action → Human approval → Remediation
+
+Example:
+Alert: High 5xx rate
+Agent checks: Pod status / CPU / Memory / Restart count / Logs / Events / Recent deployment / DB connections
+AI conclusion: "5xx increased after deployment v2.4. 5 pods restarted. Logs show DB connection timeout. DB connection pool reached limit."
+Recommendation: Rollback deployment OR increase connection pool
+
+यही चीज़ interview में बहुत अच्छे से AI + DevOps/SRE use case के रूप में explain की जा सकती है।
+
+5. AI Agent क्या है?
+=======================
+Simple definition:
+AI Agent is an AI system that can understand a goal, reason over information, and use approved tools to perform a task.
+
+Example:
+User: "Why is checkout service failing?" → AI Agent → get_pod_status() + get_logs() + get_events() + get_metrics() + get_deployment() → Analyze → RCA → Recommendation
+
+Important:
+Agent को सीधे unrestricted shell access नहीं देना चाहिए।
+
+Bad:
+run_kubectl(command)
+
+Better:
+get_pod_status(namespace, pod)
+get_pod_logs(namespace, pod)
+get_events(namespace)
+get_deployment(namespace, deployment)
+
+6. Agentic AI
+===============
+Agentic AI broader concept है।
+
+एक agent:
+Investigate problem
+
+Agentic workflow:
+Detect incident → Investigate → Check logs → Check metrics → Identify RCA → Create recommendation → Ask approval → Rollback → Verify → Close incident
+
+मतलब goal-oriented multi-step autonomous behavior।
+
+7. AI Agent vs Agentic AI vs AIOps vs MLOps
+===========================================
+AI Agent → AI जो tools use करके task करता है
+Agentic AI → Goal लेकर multi-step action/reasoning
+AIOps → AI/ML applied to IT operations
+MLOps → ML model lifecycle को production में operate करना
+LLMOps → LLM applications का production lifecycle
+
+याद रखने का आसान तरीका:
+AI Agent = Who is doing the task?
+Agentic AI = How autonomously/multi-step is it working?
+AIOps = Where are we applying AI? → IT Operations
+MLOps = How are we operating ML models?
+LLMOps = How are we operating LLM applications?
+
+8. MLOps क्या है?
+====================
+सबसे simple definition:
+MLOps is the practice of making the ML lifecycle repeatable, automated, testable, deployable and monitorable in production.
+
+या:
+MLOps operationalizes the ML lifecycle.
+
+DevOps के लिए simple mental model:
+DevOps → Application CI/CD → Build → Test → Deploy → Monitor
+MLOps → ML lifecycle → Data → Train → Evaluate → Register → Deploy → Monitor → Retrain / Release
+
+लेकिन याद रखना:
+MLOps सिर्फ ML की CI/CD नहीं है।
+CI/CD उसका एक important हिस्सा है। इसमें data, experiments, model registry, model monitoring, drift, retraining, governance आदि भी आते हैं। AWS की current MLOps guidance भी data management, experimentation, model management, CI, CD, continuous monitoring, continuous training और governance को अलग components मानती है। (https://docs.aws.amazon.com/pdfs/prescriptive-guidance/latest/mlops-checklist/mlops-checklist.pdf?did=pg_card-pdf&utm_source=chatgpt.com#page=5)
+
+9. ML Model क्या है?
+====================
+Model को simple समझो:
+Historical Data → Training Algorithm → Learn Patterns → ML Model → New Data → Prediction
+
+Example:
+Historical data: CPU / Memory / Traffic / Latency / Restarts / Errors → Training → Failure Prediction Model → New service metrics → "Failure probability = 82%"
+
+10. कौन model बनाता है?
+========================
+Typical enterprise separation:
+Data Scientist → Model development → ML Engineer → Model + training code → MLOps / ML Platform Engineer → Automation + deployment + monitoring → Production
+
+लेकिन company के हिसाब से responsibilities overlap हो सकती हैं।
+
+Data Scientist / ML Engineer:
+- Data analysis
+- Feature engineering
+- Algorithm selection
+- Model training
+- Model evaluation
+- Model improvement
+
+MLOps Engineer:
+- Training pipelines
+- CI/CD
+- Model registry
+- Model packaging
+- Deployment
+- Infrastructure
+- Monitoring
+- Model/version management
+- Retraining automation
+- Governance
+- Rollback
+
+इसलिए interview में यह मत बोलना:
+"MLOps engineer only deploys the model."
+
+Better:
+"The ML team may primarily own model development, while MLOps operationalizes the model lifecycle by automating training, validation, registration, deployment, monitoring and controlled retraining."
+
+11. Complete MLOps lifecycle
+==============================
+DATA → Data Validation → Feature Engineering → Training → Model Evaluation → Quality Gate → PASS → Model Registry → Model Packaging → Deployment → Staging/Test → Production Release → Model Monitoring → Model Drift / Performance → Retraining → New Model → New Version
+
+FAIL → Reject
+
+12. MLOps में कौन-कौन से major components होते हैं?
+================================================
+1. Source Control
+
+Git / GitHub / GitLab / Bitbucket / Azure Repos
+
+Store:
+training code / inference code / pipeline code / configuration / Dockerfile / IaC / tests
+
+13. Data Storage
+==================
+Training data कहाँ रहेगा?
+
+AWS → S3 / Redshift / RDS / DynamoDB
+Azure → ADLS / Azure SQL / Blob Storage
+GCP → GCS / BigQuery
+
+Enterprise में data lake/lakehouse भी common है।
+
+14. Data Validation
+=======================
+Training से पहले check:
+Missing values / Duplicate records / Invalid values / Schema changes / Data distribution / Data quality
+
+Tools/examples:
+Great Expectations / Soda / Deequ / Pandera
+
+15. Feature Engineering / Feature Store
+==========================================
+Feature = model को दिया जाने वाला useful input.
+
+Example:
+customer_age / number_of_transactions / avg_transaction_amount / login_frequency
+
+Feature store:
+Feast / Vertex AI Feature Store / SageMaker Feature Store / Databricks Feature Store
+
+Google's current platform documentation, for example, describes a feature store as a centralized place to organize, store and serve reusable ML features. (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/introduction-mlops?utm_source=chatgpt.com)
+
+16. Model Training
+========================
+Common frameworks:
+scikit-learn / XGBoost / LightGBM / PyTorch / TensorFlow / Hugging Face
+
+Training environment:
+CPU / GPU / Kubernetes / Cloud ML platform / Databricks
+
+17. Experiment Tracking
+============================
+Suppose ML engineer ने 10 models train किए:
+Model 1 → Accuracy 82% / Model 2 → Accuracy 85% / Model 3 → Accuracy 89% / Model 4 → Accuracy 91%
+
+Need to remember:
+Model / Parameters / Hyperparameters / Dataset / Metrics / Code version / Artifacts
+
+Common tool:
+MLflow
+
+MLflow provides experiment tracking, model evaluation, model versioning/registry and deployment capabilities. (https://www.mlflow.org/docs/latest/introduction/index.html?utm_source=chatgpt.com)
+
+Other enterprise/platform options:
+Weights & Biases / Vertex AI Experiments / SageMaker Experiments / Azure ML / Databricks + MLflow
+
+18. Model Registry
+======================
+Model registry = central place where approved/versioned models are stored and managed.
+
+Example:
+Fraud Model → v1 → 82% / v2 → 87% / v3 → 91%
+Then: v3 → Staging → Production
+
+Common tools:
+MLflow Model Registry / AWS SageMaker Model Registry / Azure ML Registry / Vertex AI Model Registry / Databricks Unity Catalog
+
+SageMaker, for example, provides Model Registry for model versions and automation around deployment. (https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html?utm_source=chatgpt.com)
+
+19. Model Packaging
+=====================
+Model को production में consistently चलाना है।
+
+Model + Python code + Dependencies + Configuration → Docker Image
+
+Example:
+Docker / ECR / GCR / Artifact Registry / ACR
+
+20. Model Deployment
+======================
+Models को deploy कर सकते हैं:
+
+Kubernetes:
+Kubernetes + KServe + Istio
+
+KServe Kubernetes-native model inference/serving के लिए commonly used option है। (https://mlflow.org/articles/what-is-model-serving-infrastructure?utm_source=chatgpt.com)
+
+Cloud ML platforms:
+AWS SageMaker / Azure Machine Learning / Google Vertex AI / Databricks
+
+Other serving tools:
+MLflow Serving / TensorFlow Serving / NVIDIA Triton / KServe
+
+21. MLOps में CI/CD flow
+=======================
+Traditional DevOps:
+Developer → Git Push → CI → Build → Unit Test → Docker Build → Security Scan → Push Image → CD → Deploy → Monitor
+
+MLOps:
+ML Engineer / Data Scientist → Git Push → CI Pipeline → Code Validation → Data Validation → Training Pipeline → Model Evaluation → Quality Gate → Model Registry → Model Packaging → Deployment → Staging Test → Approval/Gate → Production → Model Monitoring → Drift / Quality → Retraining
+
+Modern MLOps platforms explicitly support this type of automated training/evaluation/deployment lifecycle. (https://learn.microsoft.com/en-us/azure/databricks/machine-learning/mlops/ci-cd-for-ml?utm_source=chatgpt.com)
+
+22. MLOps CI pipeline में क्या check होगा?
+=======================================
+Git Push → Lint → Unit Tests → Data Schema Validation → Data Quality Checks → Training → Model Evaluation → Performance Threshold
+
+Example:
+Accuracy >= 90%
+Precision >= 85%
+Recall >= 85%
+
+अगर pass:
+Register model
+
+अगर fail:
+Pipeline stops / Model not promoted
+
+23. CD pipeline
+===================
+Approved Model → Model Registry → Package → Deploy to Staging → Integration Test → Model Validation → Approval → Production
+
+Production में:
+v1 → 100% traffic
+
+New version:
+v2 → 10% / v1 → 90%
+
+Then:
+v2 → 50% / v1 → 50%
+
+Then:
+v2 → 100%
+
+यह canary/gradual deployment concept है।
+
+AWS SageMaker भी production model updates के लिए traffic shifting और automatic rollback जैसे deployment guardrails provide करता है। (https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-next-steps.html?utm_source=chatgpt.com)
+
+24. Model monitoring
+===========================
+Normal application monitoring:
+CPU / Memory / Latency / Errors / Throughput
+
+ML में इसके साथ:
+Prediction quality / Input distribution / Data drift / Model drift / Training-serving skew / Feature quality / Model latency / Inference errors
+
+Example:
+Training data: Age: 20-50 years
+Production incoming: Age: 70-90 years
+→ Distribution changed → Data Drift → Model performance may degrade → Alert → Retraining
+
+Google's current ML platform documentation explicitly covers inference drift and training-serving skew monitoring and using alerts to determine whether retraining is needed. (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/introduction-mlops?utm_source=chatgpt.com)
+
+25. Continuous Training — CT
+===============================
+Traditional:
+CI / CD
+
+ML में एक और important concept:
+CT = Continuous Training
+
+Flow:
+New Data → Data Validation → Retraining → Evaluation → If Better → Register New Model → Deploy
+
+Retraining trigger हो सकता है:
+Schedule OR New data threshold OR Data drift OR Model performance degradation OR Manual trigger
+
+26. MLOps में Infrastructure
+==========================
+यहाँ तुम्हारा existing DevOps skill बहुत काम आएगा।
+
+Infrastructure:
+AWS / Azure / GCP
+
+IaC:
+Terraform / CloudFormation / Pulumi
+
+Containers:
+Docker
+
+Orchestration:
+Kubernetes / EKS / AKS / GKE
+
+CI/CD:
+Jenkins / GitHub Actions / GitLab CI / Azure DevOps / Argo CD
+
+Workflow orchestration:
+Kubeflow Pipelines / Airflow / Argo Workflows / Dagster / Cloud-native ML pipelines
+
+Kubeflow Pipelines और MLflow को साथ integrate करके pipeline runs और experiments track करना भी common pattern है। (https://www.kubeflow.org/docs/components/pipelines/user-guides/integrations/mlflow/overview/?utm_source=chatgpt.com)
+
+27. Enterprise MLOps tool stack — याद रखने वाली table
+=======================================================
+Source Control → GitHub, GitLab, Bitbucket
+CI/CD → Jenkins, GitHub Actions, GitLab CI, Azure DevOps
+Data Storage → S3, ADLS, GCS, Data Lake
+Data Validation → Great Expectations, Soda, Pandera
+Data Processing → Spark, Databricks
+Feature Store → Feast, SageMaker, Vertex AI, Databricks
+ML Framework → scikit-learn, XGBoost, PyTorch, TensorFlow
+Experiment Tracking → MLflow, W&B, SageMaker, Vertex AI
+Model Registry → MLflow, SageMaker, Azure ML, Vertex AI
+Model Packaging → Docker
+Model Serving → KServe, MLflow, Triton, TensorFlow Serving
+Orchestration → Kubeflow, Airflow, Argo Workflows
+Kubernetes → Kubernetes, EKS, AKS, GKE
+IaC → Terraform
+Monitoring → Prometheus, Grafana
+ML Monitoring → Evidently, cloud ML monitoring, platform-native tools
+Logs → ELK, OpenSearch, Splunk
+Security → IAM, RBAC, Vault, Secrets Manager
+Artifact Registry → ECR, ACR, Artifact Registry
+Cloud ML Platform → SageMaker, Azure ML, Vertex AI
+Lakehouse → Databricks
+
+28. Three major enterprise approaches
+=========================================
+Approach 1 — AWS-heavy
+
+GitHub → GitHub Actions / Jenkins → SageMaker Pipeline → S3 → Training → Model Evaluation → SageMaker Model Registry → SageMaker Endpoint → CloudWatch → Drift Monitoring → Retraining
+
+AWS specifically provides SageMaker capabilities around experiments, workflows, lineage, model registry, deployment and model monitoring. (https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html?utm_source=chatgpt.com)
+
+Approach 2 — Azure-heavy
+
+GitHub / Azure Repos → Azure DevOps → Azure ML Pipeline → Data Preparation → Training → Evaluation → Azure ML Registry → Deployment → Azure Monitor → Drift / Performance
+
+Azure ML supports reproducible pipelines, model registration, packaging, deployment, lineage and lifecycle automation. (https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-management-and-deployment?utm_source=chatgpt.com)
+
+Approach 3 — Kubernetes/Open-source heavy
+
+GitHub → GitHub Actions / Jenkins → Kubeflow Pipelines → Data Processing → Training → MLflow → Model Registry → Docker → Kubernetes → KServe → Prometheus + Grafana → Model Monitoring
+
+यह approach तुम्हारे current DevOps/Kubernetes background के साथ सबसे natural है।
+
+29. तुम्हारे लिए सबसे important MLOps stack
+========================================
+तुम्हें अभी हर tool सीखने की जरूरत नहीं है।
+
+Git → GitHub → GitHub Actions / Jenkins → Python → MLflow → Docker → Kubernetes → KServe → Prometheus + Grafana → Terraform → AWS SageMaker basics
+
+और थोड़ा:
+Kubeflow / Airflow / Evidently / Feature Store concepts
+
+बस इससे तुम्हारे पास DevOps → MLOps transition explain करने के लिए काफी strong foundation होगा।
+
+30. तुम्हारे existing skills कहाँ fit होते हैं?
+========================================
+तुम्हारा existing skill → MLOps में use
+
+AWS → ML infrastructure
+Terraform → ML infrastructure as code
+Docker → Model packaging
+Kubernetes → Model serving/training
+Jenkins → ML CI/CD
+GitHub Actions → ML CI/CD
+Helm → ML deployment
+ArgoCD → GitOps deployment
+Prometheus → Infrastructure/model-serving metrics
+Grafana → Dashboards
+ELK → ML/application logs
+Python → ML automation
+Secrets Manager → Model/API secrets
+Vault → Secrets
+IAM → ML access control
+EKS → ML workloads
+S3 → Training/model data
+ECR → Model container images
+
+इसलिए तुम्हारे लिए MLOps का मतलब पूरी तरह नया career शुरू करना नहीं है।
+
+तुम्हारा existing:
+DevOps + Cloud + Kubernetes + CI/CD + Monitoring + Python
+already MLOps infrastructure side का बड़ा हिस्सा cover करता है।
+
+31. सबसे important difference: DevOps vs MLOps
+====================================================
+DEVOPS:
+Developer → Application Code → Git → CI → Build → Test → Docker → Deploy → Monitor
+
+MLOps:
+Data Scientist / ML Engineer → Model Code + Dataset → Git → Data Validation → Training → Evaluation → Model Registry → Packaging → Deployment → Monitoring → Drift Detection → Retraining
+
+Biggest difference:
+Normal software में:
+Code changes → new build
+
+ML में:
+Code + Data + Features + Training parameters + Model + Environment
+
+सब reproduce/version करना पड़ सकता है। Modern ML CI/CD documentation explicitly data schemas, feature distributions, model artifacts और code/infrastructure combinations को version/reproduce करने की आवश्यकता पर जोर देता है। (https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/flows?utm_source=chatgpt.com)
+
+32. One-line interview answers
+====================================
+What is MLOps?
+"MLOps is the practice of operationalizing the machine learning lifecycle, including data and model validation, training, versioning, deployment, monitoring and controlled retraining."
+
+Is MLOps just CI/CD?
+"No. CI/CD is an important part of MLOps, but MLOps also covers data management, experiment tracking, model registry, model monitoring, drift detection, retraining and governance."
+
+What does an MLOps engineer do?
+"An MLOps engineer builds the automation and platform around the ML lifecycle so models can be trained, validated, versioned, deployed, monitored and retrained reliably."
+
+How is MLOps different from DevOps?
+"DevOps mainly manages the application lifecycle, while MLOps extends those practices to ML workloads where data, models, features and training processes also need to be versioned and monitored."
+
+What tools can you use?
+"A typical stack can include GitHub, Jenkins or GitHub Actions for CI/CD, MLflow for experiment tracking and model registry, Docker for packaging, Kubernetes or KServe for serving, Terraform for infrastructure, and Prometheus/Grafana for monitoring. Cloud-native platforms such as SageMaker, Azure ML or Vertex AI can provide managed alternatives."
+
+33. सबसे important interview mental model
+=============================================
+अगर interviewer बोले:
+“Explain an end-to-end MLOps implementation.”
+
+तुम्हारे दिमाग में तुरंत यह flow आना चाहिए:
+
+Git → CI → Data Validation → Training → Evaluation → Quality Gate → MLflow / Model Registry → Docker → Kubernetes / KServe → CD → Production → Prometheus / Grafana → Model + Data Drift → Retraining → New Model Version → Controlled Deployment
+
+और अगर AWS enterprise implementation पूछे:
+
+GitHub → Jenkins / GitHub Actions → S3 → SageMaker Pipeline → Training → Evaluation → SageMaker Model Registry → ECR → SageMaker Endpoint / EKS → CloudWatch + Prometheus/Grafana → Drift → Retraining
+
+यह architecture तुम्हारे existing AWS + Kubernetes + Jenkins + Terraform + monitoring experience के साथ बहुत naturally connect होता है।

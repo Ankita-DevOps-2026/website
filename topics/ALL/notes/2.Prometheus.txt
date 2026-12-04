@@ -1,0 +1,25 @@
+QUESTIONS
+==========
+
+1. If I have Java-based, Python-based, and Node.js-based applications, which endpoints should I configure to expose application metrics to Prometheus for each language? Also, which libraries are required to integrate Prometheus with these applications?
+2. port number of prometheus grafana alertmanager
+
+command
+=======
+systemctl status
+uname -m / uname
+
+NOTES
+======
+
+Application	           Library / Client	                                     Metrics endpoint
+================================================================================================
+Java(Spring Boot)	   Micrometer+SpringBootActuator+PrometheusRegistry 	/actuator/prometheus
+Python	               prometheus-client	                                /metrics
+Node.js	               prom-client	                                         /metrics
+
+
+1. AMD64 (x86_64) - Used in desktops, laptops and traditional servers; supports Intel and AMD processors.
+2. ARM64 (aarch64) - Power-efficient architecture, used in mobile devices and cloud servers; Example: AWS Graviton.
+3. Architecture Check - Command: uname -m; x86_64 = AMD64, aarch64 = ARM64.
+
